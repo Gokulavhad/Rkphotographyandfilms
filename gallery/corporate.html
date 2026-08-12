@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="RK Photography & Films — Corporate Gallery. Premium photography, Nashik.">
+<title>Corporate Gallery — RK Photography &amp; Films</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📷</text></svg>">
+<link rel="stylesheet" href="../assets/css/variables.css">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+<div id="loader"></div>
+
+<!-- NAV -->
+<nav class="nav solid" id="nav"><div class="nav-in">
+  <a href="../index.html" class="nav-logo"><span class="rk">RK Photography</span><span class="st">&amp; Films · Est. 2016</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../services.html">Services</a></li>
+    <li><a href="../albums.html" class="on">Albums</a></li>
+    <li><a href="../contact.html" class="nav-book">Book Now</a></li>
+  </ul>
+  <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+</div></nav>
+<div class="nav-overlay" id="nav-overlay"></div>
+
+<!-- PAGE HERO -->
+<section class="ph">
+  <img id="g-hero-img" src="" alt="Corporate Photography by RK Photography">
+  <div class="ph-body">
+    <div class="ph-crumb"><a href="../index.html">Home</a><span>/</span><a href="../albums.html">Albums</a><span>/</span><span id="g-nav">Corporate</span></div>
+    <h1 class="ph-h1" id="g-title"><em>Corporate</em></h1>
+    <p class="ph-sub" id="g-sub"></p>
+  </div>
+</section>
+
+<!-- GALLERY TYPE STRIP -->
+<div class="gal-strip">
+  <div class="gal-strip-in">
+    <a href="wedding.html"     class="gs-tab" data-type="wedding">Wedding</a>
+    <a href="prewedding.html"  class="gs-tab" data-type="prewedding">Pre Wedding</a>
+    <a href="haldi.html"       class="gs-tab" data-type="haldi">Haldi</a>
+    <a href="engagement.html"  class="gs-tab" data-type="engagement">Engagement</a>
+    <a href="birthday.html"    class="gs-tab" data-type="birthday">Birthday</a>
+    <a href="babyshoot.html"   class="gs-tab" data-type="babyshoot">Baby Shoot</a>
+    <a href="traditional.html" class="gs-tab" data-type="traditional">Traditional</a>
+    <a href="corporate.html"   class="gs-tab" data-type="corporate">Corporate</a>
+    <button class="pdf-view-btn" id="open-pdf">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      View PDF Album
+    </button>
+  </div>
+</div>
+
+<!-- MASONRY GRID -->
+<div class="section-dark" style="padding:52px 0 100px">
+  <div class="wrap">
+    <div class="masonry" id="masonry-grid"></div>
+    <div id="grid-empty" style="display:none;text-align:center;padding:80px 0;color:var(--muted)">
+      <p style="font-family:var(--font-display);font-size:1.8rem;margin-bottom:12px;color:var(--white)">Gallery loading…</p>
+      <p style="font-size:.86rem">Photos will appear shortly.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PDF ALBUM MODAL -->
+<div id="pdf-modal" style="display:none;position:fixed;inset:0;z-index:600;background:rgba(4,4,4,0.97);overflow-y:auto;backdrop-filter:blur(8px)">
+  <div style="width:92%;max-width:1100px;margin:0 auto;padding:40px 0 80px">
+    <!-- Modal header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:14px">
+      <div>
+        <p style="font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);margin-bottom:6px">PDF Album Viewer</p>
+        <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:300;color:var(--white)" id="pdf-title"><em>Corporate</em> Album</h2>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="#" class="btn btn-gh btn-sm" id="pdf-dl" download>
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          <span>Save Album</span>
+        </a>
+        <button onclick="PDFAlbum.close()" class="btn btn-o btn-sm"><span>✕ Close</span></button>
+      </div>
+    </div>
+
+    <!-- Book spread -->
+    <div class="album-book">
+      <div class="book-spread" id="book-spread">
+        <!-- Pages injected by JS -->
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="book-nav">
+      <button class="book-nav-btn" onclick="PDFAlbum.nav(-1)" aria-label="Previous spread">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <span class="book-page-ind" id="book-ind">1 / 6</span>
+      <button class="book-nav-btn" onclick="PDFAlbum.nav(1)" aria-label="Next spread">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+
+    <!-- Thumbnail strip -->
+    <div style="margin-top:32px">
+      <p style="font-size:.66rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:16px">All Spreads</p>
+      <div class="album-thumbs" id="album-thumbs"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer"><div class="wrap">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:28px">
+    <div><div class="nav-logo" style="margin-bottom:10px"><span class="rk">RK Photography</span><span class="st">&amp; Films · Est. 2016</span></div><p class="footer-desc">Premium photography &amp; cinematic films for life's most cherished moments.</p></div>
+    <div class="fcol"><h4>Albums</h4><ul class="fl"><li><a href="wedding.html">Wedding</a></li><li><a href="prewedding.html">Pre Wedding</a></li><li><a href="haldi.html">Haldi</a></li><li><a href="engagement.html">Engagement</a></li><li><a href="birthday.html">Birthday</a></li><li><a href="babyshoot.html">Baby Shoot</a></li><li><a href="traditional.html">Traditional</a></li><li><a href="corporate.html">Corporate</a></li></ul></div>
+  </div>
+  <div class="footer-bot"><p class="f-copy">&copy; 2025 RK Photography &amp; Films. All rights reserved.</p><p class="f-cred">Crafted with <span>♥</span> for every love story</p></div>
+</div></footer>
+
+<!-- FLOAT BUTTONS -->
+<div class="float-btns">
+  <a href="https://wa.me/919876543210" class="fb fb-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg width="21" height="21" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.118 1.528 5.855L.057 23.077a.75.75 0 00.916.948l5.42-1.423A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+  </a>
+  <button class="fb fb-top" aria-label="Top"><svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+</div>
+
+<script src="../assets/js/app.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    initGallery('corporate');
+  });
+  // PDF modal keyboard support
+  document.addEventListener('keydown', function(e) {
+    var modal = document.getElementById('pdf-modal');
+    if (!modal || modal.style.display === 'none') return;
+    if (e.key === 'Escape') PDFAlbum.close();
+    if (e.key === 'ArrowLeft')  PDFAlbum.nav(-1);
+    if (e.key === 'ArrowRight') PDFAlbum.nav(1);
+  });
+</script>
+</body>
+</html>

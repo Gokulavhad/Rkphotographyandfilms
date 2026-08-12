@@ -1,0 +1,44 @@
+/* ================================================================
+   RK Photography & Films v3 — variables.css
+   ================================================================ */
+:root {
+  --black:       #080808;
+  --black-soft:  #0E0E0E;
+  --black-card:  #131313;
+  --black-lift:  #1A1A1A;
+
+  --gold:        #C8A96E;
+  --gold-lt:     #E2C98A;
+  --gold-dk:     #8E7445;
+  --gold-tint:   rgba(200,169,110,0.08);
+  --gold-border: rgba(200,169,110,0.16);
+  --gold-border-h: rgba(200,169,110,0.42);
+
+  --white:  #F7F3ED;
+  --cream:  #E8E2D8;
+  --muted:  #999490;
+  --dim:    #555250;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', 'Helvetica Neue', sans-serif;
+
+  --ease:    cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:  cubic-bezier(0.55, 0, 1, 0.45);
+
+  --nav-h: 70px;
+  --cw: 1280px;
+  --sp: clamp(70px, 9vw, 120px) 0;
+
+  --r-sm: 2px;
+  --r-md: 6px;
+  --r-lg: 12px;
+  --r-xl: 20px;
+
+  --z-base:   1;
+  --z-card:   10;
+  --z-nav:    100;
+  --z-modal:  500;
+  --z-loader: 999;
+  --z-cursor: 1000;
+}
